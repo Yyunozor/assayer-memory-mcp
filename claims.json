@@ -1,0 +1,303 @@
+{
+ "_about": "This file holds the claims published on the pages of this repository: each entry lists in published_in the pages where it appears. Claims that appear on no page stay in the private register, which replays those that have a check in the same way. A check replayed at every publish verifies that each listed page holds a number of the entry with at least two digits, a two-digit number counting only with the word that follows it, or a passage of at least six consecutive words of the entry; this shows that the page carries part of the entry, and it does not show that the page carries the whole sentence. Each number written in digits on the README appears among the numbers of at least one entry whose published_in lists README.md. Left out: dates, version numbers, image widths, and every whole number from 1900 to 2099 written without a thousands separator, which is taken for a year. Numbers written in words or attached to a name such as BM25 are not read. The match is on the number alone: a check replays it at every publish, and it does not show that the README sentence and the entry say the same thing. The internal register replays each entry that has a check against live evidence, and a failing check blocks publication. Entries of kind historical or external record dated facts and carry no check.",
+ "_note": "Verification commands run in the private source repository and are not reproduced here, because they reference its private layout.",
+ "generated": "2026-12-25",
+ "claims": [
+  {
+   "id": "corpus-size",
+   "claim": "3,297 markdown files under version control (measured 2026-12-25)",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "retrieval-shape",
+   "claim": "BM25 over the whole note, with no vector database to run; the code of a second mode that fuses BM25 and dense vectors is there, and that mode was out of service when read on 2026-12-25",
+   "published_in": [
+    "README.md",
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "doctor-no-model",
+   "claim": "the health loop runs 7 model-free health probes, none of which calls a model",
+   "published_in": [
+    "README.md",
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "guardrails-tested",
+   "claim": "the guards are code with tests; the tests of the hooks that block destructive commands pass at every replay",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "schema-check-gap",
+   "claim": "on 2026-07-28 a repair pass took malformed frontmatter from 9% of the notes to 0%; the replayed check fails above 0.5%",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "upstream-fixes",
+   "claim": "Sixteen fixes by the maintainer of assayer have been adopted upstream, across three projects: twelve in Graphify-Labs/graphify (cherry-picked by that project's maintainer), three in DeusData/codebase-memory-mcp and one in aaronsb/obsidian-mcp-plugin",
+   "published_in": [
+    "README.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "watcher-blind-six-days",
+   "claim": "one of the maintainer's own watchers ran and reported nothing for six days, from 2026-07-22 to 2026-07-28, because the scheduler could not find a command it called; it was fixed on 2026-07-28",
+   "published_in": [
+    "docs/brief.md"
+   ],
+   "kind": "historical",
+   "verification": "recorded with dated evidence at verification time"
+  },
+  {
+   "id": "translation-rendition-model",
+   "claim": "a translation carries a hash of its source, regenerates when the source changes, and stays out of the graph and the link counts",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "cross-theme-links-published",
+   "claim": "491 cross-theme links between canonical notes under version control (measured 2026-12-25)",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "retrieval-grep-baseline",
+   "claim": "on a frozen 24-question, 241-note benchmark a tokenized substring baseline reaches hit@4 = 0.750, against 0.792 for the dense arm and 0.875 for the hybrid arm; no arm is separated from it at p < 0.05, and the declared attainable maximum is precision@4 = 0.354",
+   "published_in": [
+    "docs/retrieval.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "retrieval-grep-arm-permanent",
+   "claim": "substring search is registered as a first-class arm and runs by default in every evaluation; it needs no index, no embeddings and no model",
+   "published_in": [
+    "docs/retrieval.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "retrieval-whole-note-bench",
+   "claim": "since 2026-09-27 search defaults to BM25 over the whole note (title, claims, lead paragraph and body, weighted 3, 2, 1 and 1), with the same weights and BM25 constants in the vault server and the retrieval engine; on 123 questions with a known answer note, over 229 notes (the 241 notes of the earlier bench less its 12 index notes), hit@4 / hit@10 / MRR@10 are 0.650 / 0.707 / 0.555 for the lexical arm on fields only (title, claims and lead paragraph, no body), 0.691 / 0.789 / 0.606 for BM25 with no body, 0.894 / 0.951 / 0.815 for the whole-note default and 0.854 / 0.911 / 0.748 for whole-body grep; on hit@4 the whole-note arm has 34 wins and 4 losses against the lexical arm (McNemar p = 6e-7) and 8 wins and 3 losses against grep (p = 0.23); the bench corpus has no claims field, and the dense search that the old default ran behind the lexical arm is not measured; every figure matches the runs of 2026-09-27 (measured 2026-12-03)",
+   "published_in": [
+    "README.md",
+    "docs/retrieval.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "vault-canonical-split",
+   "claim": "2,152 canonical notes and 1,138 translations among the files under version control; the rest carry no front matter (measured 2026-12-25)",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "test-count-published",
+   "claim": "2,715 tests collected in four test roots of the private source tree, which holds assayer and other tools (measured 2026-12-25)",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "cold-start-published",
+   "claim": "a new process answers its first search in ~0.9 s on a 3,300-note vault once the parsed vault is cached on disk (median of 9 quiet runs, 2026-09-27, whole-note search included); the first process after a vault write parses every note again and takes about 3 s. Search changed on 2026-12-25 to leave archived notes out, and a replay that day on a busy machine gave 1.04 s with the cache and 3.3 s without it in one pass, each the median of 3 runs, 4.0 s without it in another, and an inconclusive last pass; neither has been measured again on a quiet machine. At every publish a replay measures each of the two figures as the median of 3 runs. It fails if the median with the cache on disk is more than 0.2 s slower or more than 0.6 s faster than its published figure, if the median without the cache is more than 0.5 s away from its published figure in either direction, or if the median without the cache exceeds 3.5 s. A run that is too slow on a loaded machine is inconclusive",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "index-size-published",
+   "claim": "2,123 notes indexed by the hybrid retriever (measured 2026-12-25)",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "funnel-triage-free",
+   "claim": "The first stage of the verdict funnel, triage, calls no model, so it costs nothing.",
+   "published_in": [
+    "docs/funnel.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "funnel-no-machine-verdict",
+   "claim": "A model recommends a verdict for a queued note. A verdict is written to the vault only when a person gives it, on the local page or by running a command, and no scheduled job gives one.",
+   "published_in": [
+    "docs/funnel.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "funnel-cache-hash",
+   "claim": "a cache keyed on a byte hash of the note, so a note already recommended and unchanged is not paid twice while its cache entry is kept",
+   "published_in": [
+    "docs/funnel.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "funnel-run-real",
+   "claim": "on 2026-08-10 two commands ratified 122 recommendations: 98 kept, 24 archived and 0 skipped, each written item by item through the journalled path; that day the queue went from 273 to 151. The 223 recommendations behind them took four runs.",
+   "published_in": [
+    "docs/funnel.md"
+   ],
+   "kind": "historical",
+   "verification": "recorded with dated evidence at verification time"
+  },
+  {
+   "id": "ideas-tried",
+   "claim": "by 2026-12-24, 5 of the 17 ideas on file had been tried: 1 holds, 0 have fallen and 4 have no verdict. The one that holds read 8 documents out of 10 correctly, with the bar at 8, and the documents were invented. One of the four found 19 of the 20 sentences to correct after a change of figure, in old versions of this project's own documents",
+   "published_in": [
+    "README.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "idea-4-search-and-alarms",
+   "claim": "on 2026-12-24, in old versions of this project's own documents, a search for the number found 13 of the 20 sentences to correct; the agent that read everything also raised 4 false alarms, against 3 for the search; it was a single pass, and no bar had been written for it",
+   "published_in": [
+    "README.md"
+   ],
+   "kind": "historical",
+   "verification": "recorded with dated evidence at verification time"
+  },
+  {
+   "id": "idea-trial-procedure",
+   "claim": "an idea's bar is written before the trial, in numbers: when the idea holds, when it falls, when nobody can tell; the ordinary method goes first; one agent prepares the trial, another runs it, a third judges it. This is a written procedure, and no code enforces it. It was written on 2026-12-24, the day the first five ideas were tried, and some of the trials did not follow every step",
+   "published_in": [
+    "README.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "ideas-view",
+   "claim": "the ideas view shows ideas placed by strength, with threads down to the notes they came from, and each idea carries its verdict",
+   "published_in": [
+    "README.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "dashboard-red-is-failure",
+   "claim": "on the dashboard, red means a failure; what needs tidying and what is stopped on purpose are listed apart",
+   "published_in": [
+    "README.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "archives-default",
+   "claim": "the vault has about 3,300 files, translations included, and shows about 210 notes by default; most of the others are archived or are translations. Search reads 212 notes by default and leaves 1,928 archived notes out (measured 2026-12-25); its answer says when some of them would have ranked",
+   "published_in": [
+    "README.md",
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "sort-deleted-nothing",
+   "claim": "the sort of 2026-12-25 changed 1,118 files, translations included, and deleted none: it archived 773 notes and brought 77 back",
+   "published_in": [
+    "docs/details.md"
+   ],
+   "kind": "historical",
+   "verification": "recorded with dated evidence at verification time"
+  },
+  {
+   "id": "page-built-in-rust",
+   "claim": "one Rust program builds the local page and serves it; a Python step still reads the news and market databases for it; an older Python version takes over if it fails",
+   "published_in": [
+    "README.md",
+    "docs/details.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  },
+  {
+   "id": "page-byte-equal",
+   "claim": "from the same notes it makes the same page, byte for byte, as the Python code it replaced: on 2026-12-25 the Rust program and that Python code built the page from the same copy of the vault, with the clock frozen at two dates, 2026-08-11 and 2026-12-25; the two pages were equal byte for byte each time, over 15 million bytes, with the news and market databases left out of the copy",
+   "published_in": [
+    "README.md",
+    "docs/details.md"
+   ],
+   "kind": "historical",
+   "verification": "recorded with dated evidence at verification time"
+  },
+  {
+   "id": "probes-retired",
+   "claim": "there were twelve health probes until 2026-12-25; five were retired because their alerts called for no action",
+   "published_in": [
+    "README.md",
+    "docs/details.md"
+   ],
+   "kind": "historical",
+   "verification": "recorded with dated evidence at verification time"
+  },
+  {
+   "id": "ingestion-paused",
+   "claim": "the ingestion that called a model has been paused since 2026-09-09",
+   "published_in": [
+    "README.md",
+    "docs/details.md"
+   ],
+   "kind": "historical",
+   "verification": "recorded with dated evidence at verification time"
+  },
+  {
+   "id": "register-and-probes",
+   "claim": "32 published claims: 25 replayed against live evidence every day, 7 kept as historical records; 7 model-free health probes",
+   "published_in": [
+    "README.md"
+   ],
+   "kind": "mechanical",
+   "verification": "replayed at every publish and by a daily probe; a failing check blocks publication"
+  }
+ ]
+}
